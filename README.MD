@@ -1,25 +1,49 @@
 # JooCLI - Smart Terminal Assistant
 
-AI-powered shell with streaming responses, auto error detection, network tools, and Docker inspector.
+<div align="center">
 
-## Overview
+```
+     ██╗ ██████╗  ██████╗      ██████╗██╗     ██╗
+     ██║██╔═══██╗██╔═══██╗    ██╔════╝██║     ██║
+     ██║██║   ██║██║   ██║    ██║     ██║     ██║
+██   ██║██║   ██║██║   ██║    ██║     ██║     ██║
+╚█████╔╝╚██████╔╝╚██████╔╝    ╚██████╗███████╗██║
+ ╚════╝  ╚═════╝  ╚═════╝      ╚═════╝╚══════╝╚═╝
+```
+
+**Smart Terminal Assistant — v5.0**
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)](https://python.org)
+[![License](https://img.shields.io/badge/License-MIT-green?logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)](https://github.com)
+[![AI Streaming](https://img.shields.io/badge/AI-Streaming-purple?logo=anthropic)](https://anthropic.com)
+[![DevOps Ready](https://img.shields.io/badge/DevOps-Ready-orange?logo=docker&logoColor=white)](https://docker.com)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20WSL-lightgrey)](https://github.com)
+
+AI-powered shell with streaming responses · auto error detection · Docker inspector · K8s tools · network toolkit
+
+[Installation](#-installation) • [AI Setup](#-ai-setup) • [Commands](#-commands) • [Network](#-network-tools) • [Docker](#-docker-inspector) • [FAQ](#-faq) • [License](#-license)
+
+</div>
+
+---
+
+## 📋 Overview
 
 JooCLI is an intelligent terminal shell that enhances your command-line experience with:
 
-- Streaming AI responses from Claude, ChatGPT, Groq, or Gemini
-- Automatic error detection and instant fixes
-- 50+ built-in command documentation
-- Complete network toolkit (ping, traceroute, DNS, WHOIS, ARP, port scanning)
-- Docker container and image inspector
-- Pure Python with zero external dependencies
+- **🤖 Streaming AI** - Claude, ChatGPT, Groq, or Gemini with real-time responses
+- **🔍 Auto Error Detection** - Instant fixes for 24+ common error patterns
+- **📚 50+ Built-in Docs** - Complete command reference with examples
+- **🌐 Network Toolkit** - Ping, traceroute, DNS, WHOIS, port scanning, ARP
+- **🐳 Docker Inspector** - Containers, images, logs, stats, exec
+- **☸️ Kubernetes Tools** - Pods, logs, exec, describe, context management
+- **⚙️ DevOps Ready** - JWT decoder, SSL inspector, benchmarking tools
+- **⚡ Zero Dependencies** - Pure Python stdlib, no pip required
 
-## Requirements
+---
 
-- Python 3.8 or higher
-- Linux, macOS, or WSL2
-- No pip packages required
-
-## Installation
+## 📦 Installation
 
 ### Option 1: Run Directly
 
@@ -45,16 +69,20 @@ sudo curl -fsSL https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master
   -o /usr/local/bin/joo && sudo chmod +x /usr/local/bin/joo && joo
 ```
 
-## AI Setup
+**Requirements:** Python 3.8+ · Linux, macOS, or WSL2 · No pip packages needed
+
+---
+
+## 🤖 AI Setup
 
 JooCLI supports four AI providers. Choose one to get started.
 
 | Provider | Speed | Best For | Get Key |
 |----------|-------|----------|---------|
-| Groq/LLaMA | Fastest | Quick answers, free tier | console.groq.com |
-| Claude | Smartest | Complex debugging | console.anthropic.com |
-| ChatGPT | Reliable | General use | platform.openai.com |
-| Gemini | Free | Budget option | aistudio.google.com |
+| **Groq / LLaMA** | ⚡ Fastest | Quick answers, free tier | [console.groq.com](https://console.groq.com) |
+| **Claude** | 🧠 Smartest | Complex debugging | [console.anthropic.com](https://console.anthropic.com) |
+| **ChatGPT** | 🔧 Reliable | General use | [platform.openai.com](https://platform.openai.com) |
+| **Gemini** | 🆓 Free | Budget option | [aistudio.google.com](https://aistudio.google.com) |
 
 ### Configure API Key
 
@@ -77,54 +105,59 @@ Switch between providers anytime:
 ```bash
 :ai set groq
 :ai set claude
+:ai status
 ```
 
-## Core Commands
+---
 
-### AI Assistant
+## 🗂️ Commands
 
-```
+### 🤖 AI Assistant
+
+```bash
 :ai why does my container keep restarting?
 :ai fix the error above
 :ai explain SIGKILL vs SIGTERM
 :ai how do I forward port 5432 over SSH?
-:ai status                      # Show configured providers
-:ai set groq                    # Switch to Groq
-:ai key claude sk-ant-xxx       # Save Claude key
-:ai models                      # List available models
+:ai explain              # Analyze last command output
+:ai clear               # Reset conversation
+:ai status              # Show configured providers
+:ai set groq            # Switch provider
+:ai models              # List available models
 ```
 
-### Help and Documentation
+### 📚 Help & Documentation
 
-```
-:help grep          # All flags with real example
-:help dig           # DNS lookup flags
-:help docker        # Container management
-:help ssh           # SSH options
-:help               # List all 50+ documented commands
+```bash
+:help grep              # All flags with real example
+:help docker            # Container management
+:help ssh               # SSH options
+:help                   # List all 50+ documented commands
 ```
 
-### Error Fixing
+### 🔧 Error Fixing
 
-```
-:fix                # Re-analyze last error
+```bash
+:fix                    # Re-analyze last error
 :fix "permission denied"
 :fix "address already in use"
-:last               # Show last error and full log
+:last                   # Show last error and full log
 ```
 
-### Shell
+### 💻 Shell
 
-```
-ping google.com     # Run live commands
-top                 # Interactive commands work normally
-ls -lah /var/log    # Any command runs as expected
-:history 20 docker  # Last 20 commands matching "docker"
-:clear              # Clear screen
-exit                # Exit JooCLI
+```bash
+ping google.com         # Run live commands
+top                     # Interactive commands work normally
+ls -lah /var/log        # Any command runs as expected
+:history 20 docker      # Last 20 commands matching "docker"
+:clear                  # Clear screen
+exit                    # Exit JooCLI
 ```
 
-## Network Tools
+---
+
+## 🌐 Network Tools
 
 ### Ping
 
@@ -165,6 +198,7 @@ exit                # Exit JooCLI
 ```bash
 :net check github.com:443       # TCP probe with HTTP status
 :net check 192.168.1.1          # Check ports 22, 80, 443
+:net scan 192.168.1.0/24        # Subnet scan (requires nmap)
 ```
 
 ### Network Overview
@@ -172,10 +206,11 @@ exit                # Exit JooCLI
 ```bash
 :net                    # Interfaces, routing, DNS, public IP
 :ports                  # All listening ports with process names
-:net scan 192.168.1.0/24  # Subnet scan (requires nmap)
 ```
 
-## Docker Inspector
+---
+
+## 🐳 Docker Inspector
 
 ```bash
 :docker                          # Full report: containers, images, volumes
@@ -186,30 +221,66 @@ exit                # Exit JooCLI
 :docker stop myapp               # Stop container
 :docker start myapp              # Start container
 :docker restart myapp            # Restart container
+:docker stats                    # Live resource usage
 :docker rm myapp                 # Remove container
 ```
 
-## Built-in Command Documentation
+---
 
-Run `:help COMMAND` for any of these commands:
+## ☸️ Kubernetes Tools
 
-Files: ls, cd, pwd, mkdir, rm, cp, mv, ln, touch, find, locate, stat, file
+```bash
+:k8s                            # Full cluster overview
+:k8s pods [namespace]           # List pods with status
+:k8s logs <pod> [namespace]     # Pod logs with fuzzy match
+:k8s exec <pod> [namespace]     # Enter pod shell
+:k8s describe <resource> [name] # Describe any resource
+:k8s top [namespace]            # Pod resource usage
+:k8s ctx                        # List and switch contexts
+:k8s ns <namespace>             # Set default namespace
+```
 
-View/Edit: cat, less, head, tail, grep, awk, sed, sort, uniq, wc, cut, tr, tee
+---
 
-Disk: df, du, lsblk, mount, umount, chmod, chown
+## ⚙️ DevOps Tools
 
-Processes: ps, top, htop, kill, pkill, killall, nice, nohup, jobs, bg, fg
+```bash
+:jwt <token>                    # Decode and inspect JWT
+:ssl <host[:port]>              # TLS certificate inspector
+:b64 <text>                     # Base64 encode
+:b64 -d <encoded>               # Base64 decode
+:hash <text> [algo]             # Hash (sha256/md5/sha1/sha512)
+:url <text>                     # URL encode
+:url -d <encoded>               # URL decode
+:bench                          # Quick CPU + disk benchmark
+:watch <cmd> [interval]         # Re-run command every N seconds
+```
 
-Network: ping, traceroute, mtr, dig, nslookup, host, whois, curl, wget, ss, netstat, lsof, nmap, ip, arp, iptables, ufw, tcpdump
+---
 
-SSH/Transfer: ssh, scp, rsync, tar
+## 📖 Built-in Documentation
 
-System: git, docker, systemctl, journalctl, cron, env, which, uname, free, dmesg, openssl, strace
+Run `:help COMMAND` for any of these 50+ commands:
 
-## Error Auto-Detection
+**Files:** ls, cd, pwd, mkdir, rm, cp, mv, ln, touch, find, locate, stat, file
 
-JooCLI automatically detects and provides fixes for common errors:
+**View/Edit:** cat, less, head, tail, grep, awk, sed, sort, uniq, wc, cut, tr, tee
+
+**Disk:** df, du, lsblk, mount, umount, chmod, chown
+
+**Processes:** ps, top, htop, kill, pkill, killall, nice, nohup, jobs, bg, fg
+
+**Network:** ping, traceroute, mtr, dig, nslookup, host, whois, curl, wget, ss, netstat, lsof, nmap, ip, arp, iptables, ufw, tcpdump
+
+**SSH/Transfer:** ssh, scp, rsync, tar
+
+**DevOps:** git, docker, kubectl, helm, terraform, aws, gcloud, az, systemctl, journalctl
+
+---
+
+## ⚡ Error Auto-Detection
+
+JooCLI automatically detects and provides fixes for 24+ common errors:
 
 | Error | Instant Fix |
 |-------|------------|
@@ -224,49 +295,66 @@ JooCLI automatically detects and provides fixes for common errors:
 | host unreachable | ping, traceroute, check firewall |
 | out of memory | free -h, kill processes, add swap |
 | python3\r CRLF error | sed -i 's/\r//' yourfile.py |
+| Docker OOMKilled | Increase memory limit |
+| CrashLoopBackOff | Check logs, environment variables |
 
-## Configuration Files
+---
+
+## 🗃️ Configuration Files
 
 | File | Purpose |
 |------|---------|
-| joo_cli.py | Main application (only file needed) |
-| ~/.joocli_config.json | Saved API keys and active provider |
-| ~/.joocli_history | JooCLI command history |
-| ~/.joocli_errors.log | Captured errors with timestamps |
+| `joo_cli.py` | Main application (only file needed) |
+| `~/.joocli_config.json` | Saved API keys and active provider |
+| `~/.joocli_history` | JooCLI command history |
+| `~/.joocli_errors.log` | Captured errors with timestamps |
+| `~/.joocli/plugins/` | Custom plugin directory |
+| `~/.joocli/snippets.json` | Saved command snippets |
 
-## Frequently Asked Questions
+---
 
-Q: Ctrl-C crashes the shell?
-A: Fixed in v4.0. Ctrl-C now only interrupts the running command.
+## 🔑 API Key Prefixes
 
-Q: python3\r: No such file or directory?
-A: Windows CRLF line endings. Fix with: sed -i 's/\r//' joo_cli.py
-
-Q: AI says "no provider configured"?
-A: Set a key with :ai key groq YOUR_KEY or export GROQ_API_KEY=...
-
-Q: :trace says tool not found?
-A: Install with: sudo apt install traceroute or sudo apt install mtr
-
-Q: :net scan is slow?
-A: nmap scans take time. Use :net check HOST:PORT for quick check.
-
-Q: Does this work on macOS?
-A: Yes. ping syntax differs slightly. Install mtr with: brew install mtr
-
-Q: Can I use multiple AI keys?
-A: Yes. Save all keys and switch between them with :ai set PROVIDER
-
-## API Key Prefixes
+Ensure you're using the correct key for each provider:
 
 | Provider | Prefix | Example |
 |----------|--------|---------|
-| Claude (Anthropic) | sk-ant- | sk-ant-api03-... |
-| ChatGPT (OpenAI) | sk- | sk-proj-... |
-| Groq | gsk_ | gsk_Ks3x... |
-| Gemini | AIza | AIzaSy... |
+| Claude (Anthropic) | `sk-ant-` | sk-ant-api03-... |
+| ChatGPT (OpenAI) | `sk-` | sk-proj-... |
+| Groq | `gsk_` | gsk_Ks3x... |
+| Gemini | `AIza` | AIzaSy... |
 
-## License
+---
+
+## ❓ FAQ
+
+**Q: Ctrl-C crashes the shell?**
+> Fixed in v4.0+. Ctrl-C now only interrupts the running command and never crashes the shell.
+
+**Q: python3\r: No such file or directory?**
+> Windows CRLF line endings in the script. Fix: `sed -i 's/\r//' joo_cli.py`
+
+**Q: AI says "no provider configured"?**
+> Set a key with `:ai key groq YOUR_KEY` or `export GROQ_API_KEY=...` (Groq has a free tier)
+
+**Q: :trace says tool not found?**
+> Install traceroute: `sudo apt install traceroute` or `brew install mtr` (macOS)
+
+**Q: :net scan is slow?**
+> nmap scans take time on large subnets. Use `:net check HOST:PORT` for quick connectivity test.
+
+**Q: Does this work on macOS?**
+> Yes. Install mtr with: `brew install mtr`. Ping syntax differs slightly but works the same way.
+
+**Q: Can I use multiple AI keys?**
+> Yes. Save all keys and switch between them: `:ai key <provider> <key>` then `:ai set <provider>`
+
+**Q: How do I create custom snippets?**
+> Use `:snippet save <name> <command>` then run with `:run <name>`
+
+---
+
+## 📜 License
 
 MIT License
 
@@ -290,7 +378,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## Support
+---
 
-For issues, questions, or contributions, visit the GitHub repository:
-https://github.com/Yousefa7medmaher/joocli
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to open issues or submit pull requests.
+
+## 📞 Support
+
+For issues, questions, or contributions, visit:
+- GitHub: https://github.com/Yousefa7medmaher/joocli
+- Homepage: https://joocli.vercel.app
+
+---
+
+<div align="center">
+
+Built with Python · DevOps First · Zero Dependencies
+
+Made as part of a DevOps learning journey
+
+</div>
