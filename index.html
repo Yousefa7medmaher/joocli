@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JooCLI v5.0 — Smart Terminal Assistant for DevOps & Developers</title>
+<title>JooCLI v5.1 — Smart Terminal Assistant for DevOps & Developers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,300&family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root {
   --bg:         #040710;
@@ -598,21 +599,12 @@ footer {
 <!-- ── NAV ── -->
 <nav>
   <a href="#" class="logo-wrap">
-    <div class="logo-cube-wrap">
-      <div class="logo-cube">
-        <div class="cube-face front">J</div>
-        <div class="cube-face back">J</div>
-        <div class="cube-face left">CLI</div>
-        <div class="cube-face right">v5</div>
-        <div class="cube-face top">❯_</div>
-        <div class="cube-face bottom">joo</div>
-      </div>
-    </div>
+    <img src="favicon.svg" width="44" height="44" alt="">
     <div class="logo-text-wrap">
       <span class="logo-name">JooCLI</span>
       <span class="logo-sub">DevOps Shell</span>
     </div>
-    <span class="logo-badge">v5.0</span>
+    <span class="logo-badge">v5.1</span>
   </a>
   <ul class="nav-links">
     <li><a href="#ai">AI</a></li>
@@ -629,7 +621,7 @@ footer {
 <section class="hero">
   <div class="hero-left">
     <div class="hero-eyebrow">
-      <div class="eyebrow-pill"><span class="live-dot"></span>v5.0 — Biggest release yet</div>
+      <div class="eyebrow-pill"><span class="live-dot"></span>v5.1 — Biggest release yet</div>
       <span class="eyebrow-version">Multi-turn AI · K8s · Plugins · Zero pip installs</span>
     </div>
     <h1>
@@ -645,7 +637,7 @@ footer {
     <div class="hero-actions">
       <a href="#install" class="btn btn-primary">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 0 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V2.75A.75.75 0 0 1 8 2Z"/></svg>
-        python3 joo_cli_v5.py
+        python3 joo_cli.py
       </a>
       <a href="#demo" class="btn btn-ghost">Live demos →</a>
     </div>
@@ -661,10 +653,10 @@ footer {
     <div class="term-win" style="animation:fadeUp .5s .18s ease both">
       <div class="term-bar">
         <div class="tb-dot r"></div><div class="tb-dot y"></div><div class="tb-dot g"></div>
-        <span class="tb-title">joo_cli_v5.py — v5.0 — AI: Groq · 3 turns</span>
+        <span class="tb-title">joo_cli.py — v5.1 — AI: Groq · 3 turns</span>
       </div>
       <div class="term-body">
-        <span class="tl tc tbold">  JooCLI v5.0 · Multi-turn AI · K8s · Plugins</span>
+        <span class="tl tc tbold">  JooCLI v5.1 · Multi-turn AI · K8s · Plugins</span>
         <span class="tl tdm">  AI: Groq/LLaMA · 0 turns in memory</span>
         <span class="tl"> </span>
         <span class="tl"><span class="prompt-joo">joo</span><span class="prompt-arr"> ❯ </span><span class="tw">:ai why is my pod in CrashLoopBackOff?</span></span>
@@ -699,7 +691,7 @@ footer {
 <!-- ── WHAT'S NEW ── -->
 <section class="section" id="whatsnew">
   <div class="reveal">
-    <span class="sec-kicker">v5.0 Release</span>
+    <span class="sec-kicker">v5.1 Release</span>
     <h2 class="sec-title">Everything that's new</h2>
     <p class="sec-sub">A complete rebuild focused on the features DevOps engineers actually need daily.</p>
   </div>
@@ -828,8 +820,8 @@ footer {
     </div>
     <div class="ai-tbl-row">
       <span class="atr-cmd">:ai key &lt;p&gt; &lt;key&gt;</span>
-      <span class="atr-desc">Save API key. Encrypted with machine fingerprint. Stored at ~/.joocli/config.json</span>
-      <span class="badge-v5">v5.0</span>
+      <span class="atr-desc">Save an API key. Goes to the OS keyring if there is one, else obfuscated in ~/.joocli/config.json</span>
+      <span class="badge-v5">v5.1</span>
     </div>
   </div>
 
@@ -900,10 +892,10 @@ footer {
       <div class="istep">
         <div class="inum">1</div>
         <div class="ibody">
-          <div class="ititle">Download joo_cli_v5.py</div>
+          <div class="ititle">Download joo_cli.py</div>
           <div class="icode">
-            <pre><span class="kw">wget</span> https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli_v5.py</pre>
-            <button class="cpybtn" data-copy="wget https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli_v5.py">copy</button>
+            <pre><span class="kw">wget</span> https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli.py</pre>
+            <button class="cpybtn" data-copy="wget https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli.py">copy</button>
           </div>
         </div>
       </div>
@@ -912,8 +904,8 @@ footer {
         <div class="ibody">
           <div class="ititle">Fix CRLF line endings (WSL only)</div>
           <div class="icode">
-            <pre><span class="kw">sed</span> <span class="fl">-i</span> <span class="st">'s/\r//'</span> joo_cli_v5.py</pre>
-            <button class="cpybtn" data-copy="sed -i 's/\r//' joo_cli_v5.py">copy</button>
+            <pre><span class="kw">sed</span> <span class="fl">-i</span> <span class="st">'s/\r//'</span> joo_cli.py</pre>
+            <button class="cpybtn" data-copy="sed -i 's/\r//' joo_cli.py">copy</button>
           </div>
           <div class="inote">Only needed if downloaded on Windows first.</div>
         </div>
@@ -923,10 +915,10 @@ footer {
         <div class="ibody">
           <div class="ititle">Make global and launch</div>
           <div class="icode">
-            <pre><span class="kw">chmod</span> +x joo_cli_v5.py
-<span class="kw">sudo</span> cp joo_cli_v5.py /usr/local/bin/joo
+            <pre><span class="kw">chmod</span> +x joo_cli.py
+<span class="kw">sudo</span> cp joo_cli.py /usr/local/bin/joo
 <span class="kw">joo</span></pre>
-            <button class="cpybtn" data-copy="chmod +x joo_cli_v5.py && sudo cp joo_cli_v5.py /usr/local/bin/joo && joo">copy</button>
+            <button class="cpybtn" data-copy="chmod +x joo_cli.py && sudo cp joo_cli.py /usr/local/bin/joo && joo">copy</button>
           </div>
         </div>
       </div>
@@ -939,8 +931,8 @@ footer {
         <div class="ibody">
           <div class="ititle">Download via curl</div>
           <div class="icode">
-            <pre><span class="kw">curl</span> <span class="fl">-O</span> https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli_v5.py</pre>
-            <button class="cpybtn" data-copy="curl -O https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli_v5.py">copy</button>
+            <pre><span class="kw">curl</span> <span class="fl">-O</span> https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli.py</pre>
+            <button class="cpybtn" data-copy="curl -O https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master/joo_cli.py">copy</button>
           </div>
         </div>
       </div>
@@ -949,8 +941,8 @@ footer {
         <div class="ibody">
           <div class="ititle">Install globally</div>
           <div class="icode">
-            <pre><span class="kw">chmod</span> +x joo_cli_v5.py && <span class="kw">sudo</span> cp joo_cli_v5.py /usr/local/bin/joo</pre>
-            <button class="cpybtn" data-copy="chmod +x joo_cli_v5.py && sudo cp joo_cli_v5.py /usr/local/bin/joo">copy</button>
+            <pre><span class="kw">chmod</span> +x joo_cli.py && <span class="kw">sudo</span> cp joo_cli.py /usr/local/bin/joo</pre>
+            <button class="cpybtn" data-copy="chmod +x joo_cli.py && sudo cp joo_cli.py /usr/local/bin/joo">copy</button>
           </div>
           <div class="inote">macOS ships Python 3 pre-installed. No extra setup needed.</div>
         </div>
@@ -984,8 +976,8 @@ footer {
           <div class="ititle">Native Python (no WSL)</div>
           <div class="icode">
             <pre><span class="cm"># After installing Python from python.org:</span>
-<span class="kw">python</span> joo_cli_v5.py</pre>
-            <button class="cpybtn" data-copy="python joo_cli_v5.py">copy</button>
+<span class="kw">python</span> joo_cli.py</pre>
+            <button class="cpybtn" data-copy="python joo_cli.py">copy</button>
           </div>
           <div class="inote">⚡ Native Windows avoids Cloudflare blocks that affect some WSL IPs.</div>
         </div>
@@ -1009,7 +1001,7 @@ footer {
       <div class="istep">
         <div class="inum">2</div>
         <div class="ibody">
-          <div class="ititle">Save key inside JooCLI (encrypted)</div>
+          <div class="ititle">Save the key inside JooCLI</div>
           <div class="icode">
             <pre><span class="cm">joo ❯</span> :ai key groq gsk_your-key-here
 <span class="ok">  Key for 'groq' saved ✓</span></pre>
@@ -1115,8 +1107,8 @@ footer {
 <section class="section" id="demo">
   <div class="reveal">
     <span class="sec-kicker">Live Demos</span>
-    <h2 class="sec-title">See v5.0 in action</h2>
-    <p class="sec-sub">Real workflows from DevOps engineers using JooCLI v5.0 every day.</p>
+    <h2 class="sec-title">See v5.1 in action</h2>
+    <p class="sec-sub">Real workflows from DevOps engineers using JooCLI v5.1 every day.</p>
   </div>
 
   <!-- Row 1: Multi-turn AI + K8s -->
@@ -1324,7 +1316,7 @@ footer {
   <div class="reveal">
     <span class="sec-kicker">Reference</span>
     <h2 class="sec-title">All commands</h2>
-    <p class="sec-sub">Every JooCLI built-in command. v5.0 adds Kubernetes, DevTools, and Workflow namespaces.</p>
+    <p class="sec-sub">Every JooCLI built-in command. v5.1 adds Kubernetes, DevTools, and Workflow namespaces.</p>
   </div>
   <div class="cmd-wrap reveal">
     <table class="cmd-tbl">
@@ -1336,7 +1328,7 @@ footer {
         <tr><td><span class="cmd-n">:ai clear</span></td><td><span class="cmd-d">Reset conversation history and start fresh context</span></td><td><span class="tag t-ai">NEW</span></td></tr>
         <tr><td><span class="cmd-n">:ai status</span></td><td><span class="cmd-d">All 4 providers, key validity, active indicator, turn counter in session</span></td><td><span class="tag t-ai">AI</span></td></tr>
         <tr><td><span class="cmd-n">:ai set &lt;p&gt;</span></td><td><span class="cmd-d">Switch to: claude / chatgpt / groq / gemini</span></td><td><span class="tag t-ai">AI</span></td></tr>
-        <tr><td><span class="cmd-n">:ai key &lt;p&gt; &lt;key&gt;</span></td><td><span class="cmd-d">Save encrypted API key to ~/.joocli/config.json (chmod 600)</span></td><td><span class="tag t-ai">AI</span></td></tr>
+        <tr><td><span class="cmd-n">:ai key &lt;p&gt; &lt;key&gt;</span></td><td><span class="cmd-d">Save an API key (OS keyring, or ~/.joocli/config.json, chmod 600)</span></td><td><span class="tag t-ai">AI</span></td></tr>
         <tr><td colspan="3" style="background:var(--bg3);padding:.5rem 1.2rem;font-size:.6rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase">Kubernetes</td></tr>
         <tr><td><span class="cmd-n">:k8s [pods]</span></td><td><span class="cmd-d">Cluster overview or colour-coded pod list (Running=green, Error=red, Pending=yellow)</span></td><td><span class="tag t-k8s">K8S</span></td></tr>
         <tr><td><span class="cmd-n">:k8s logs &lt;pod&gt;</span></td><td><span class="cmd-d">Pod logs with fuzzy name matching — typos auto-corrected</span></td><td><span class="tag t-k8s">K8S</span></td></tr>
@@ -1443,12 +1435,12 @@ footer {
     </p>
     <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
       <a href="#install" class="btn btn-primary" style="font-size:.88rem;padding:.82rem 2.2rem">
-        python3 joo_cli_v5.py
+        python3 joo_cli.py
       </a>
       <a href="#commands" class="btn btn-ghost" style="font-size:.88rem;padding:.82rem 1.9rem">Browse all commands →</a>
     </div>
     <div style="margin-top:1.5rem;font-size:.67rem;color:var(--text3)">
-      Python 3.8+ &nbsp;·&nbsp; Zero pip installs &nbsp;·&nbsp; Linux · macOS · WSL &nbsp;·&nbsp; 4 AI Providers &nbsp;·&nbsp; K8s Native
+      Python 3.9+ &nbsp;·&nbsp; Zero pip installs &nbsp;·&nbsp; Linux · macOS · WSL &nbsp;·&nbsp; 4 AI Providers &nbsp;·&nbsp; K8s Native
     </div>
   </div>
 </section>
@@ -1464,7 +1456,7 @@ footer {
     <li><a href="#demo">Demo</a></li>
     <li><a href="#plugins">Plugins</a></li>
   </ul>
-  <div class="footer-copy">v5.0 · Python stdlib · Zero tracking · Zero ads</div>
+  <div class="footer-copy">v5.1 · Python stdlib · Zero tracking · Zero ads</div>
 </footer>
 
 <script>

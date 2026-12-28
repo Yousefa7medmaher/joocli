@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-JooCLI — Smart Terminal Assistant  v5.0
+JooCLI — Smart Terminal Assistant  v5.1
 The DevOps & Developer Shell That Thinks With You
 
 Usage:
-    python3 joo_cli_v5.py [command args...]
+    python3 joo_cli.py [command args...]
 
-Zero pip installs required — Python 3.8+ stdlib only.
+Zero pip installs required — Python 3.9+ stdlib only.
 
 AI Providers (set any one):
     export ANTHROPIC_API_KEY=sk-ant-...    → Claude (claude-sonnet-4-20250514)
@@ -19,7 +19,7 @@ What's new in v5.0:
     ✓ Multi-turn AI conversation with persistent session context
     ✓ Plugin system — drop .py files in ~/.joocli/plugins/
     ✓ Kubernetes namespace (:k8s pods/logs/exec/describe/top/ctx)
-    ✓ Secure key storage (encrypted with machine fingerprint)
+    ✓ Keys in the OS keyring, or obfuscated in a file only you can read
     ✓ :watch mode — live monitoring with change alerts
     ✓ :snippet — save & replay named command sequences
     ✓ Destructive command confirmation + dry-run awareness
@@ -38,7 +38,7 @@ What's new in v5.0:
 
 import os, re, sys, json, time, base64, hashlib, hmac, signal
 import readline, subprocess, urllib.request, urllib.error
-import socket, http.client, ssl, shutil, stat, textwrap
+import socket, http.client, ssl, shutil, shlex, stat, textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, List, Dict, Tuple, Generator
@@ -56,7 +56,7 @@ SNIPPETS_FILE   = JOOCLI_DIR / "snippets.json"
 CONV_FILE       = JOOCLI_DIR / "conversation.json"
 MAX_HISTORY     = 1000
 MAX_CONV_TURNS  = 20   # rolling window of conversation turns kept
-VERSION         = "5.0"
+VERSION         = "5.1"
 
 for _d in (JOOCLI_DIR, PLUGINS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
@@ -180,7 +180,7 @@ AI_PROVIDERS = {
                 "type":"gemini"},
 }
 _KEY_PREFIXES = {"claude":"sk-ant-","chatgpt":"sk-","groq":"gsk_","gemini":"AIza"}
-_UA = "JooCLI/5.0 (Linux; DevOps Assistant)"
+_UA = f"JooCLI/{VERSION} (DevOps Assistant)"
 _SYSTEM_PROMPT = (
     "You are JooCLI, a concise expert Linux/DevOps/Kubernetes/Cloud assistant embedded "
     "in a terminal shell. Rules: be direct and practical. Use plain text. No markdown "
@@ -192,10 +192,10 @@ _SYSTEM_PROMPT = (
 def _get_api_key(pid: str) -> str:
     p = AI_PROVIDERS.get(pid, {})
     saved_enc = _cfg.get("keys", {}).get(pid, "")
+    via_keyring = _keyring_get(pid)
+    if via_keyring:
+        return via_keyring
     if saved_enc:
-        via_keyring = _keyring_get(pid)
-        if via_keyring:
-            return via_keyring
         return _deobfuscate(saved_enc)
     return os.environ.get(p.get("env",""), "")
 
@@ -781,7 +781,7 @@ def net_ping(host: str, count: int = 4) -> str:
         return c(f"  DNS resolution failed for '{host}'.\n  Fix: dig +short {host}","red")
     if resolved != host:
         lines.append(c(f"  Resolved: {host} → {resolved}","dim"))
-    out, err, code = run_cmd(f"ping -c {count} -W 3 -q {host} 2>&1", timeout=count*4+5)
+    out, err, code = run_cmd(f"ping -c {count} -W 3 -q {shlex.quote(host)} 2>&1", timeout=count*4+5)
     full = out+err
     if not full: return c("  ping failed — unreachable or ICMP blocked","red")
     for line in full.splitlines():
@@ -803,11 +803,11 @@ def net_trace(host: str) -> str:
     if not host: return c("  Usage: :trace <host>","yellow")
     lines = [section_header(f"TRACEROUTE  {host}")]
     if tool_available("mtr"):
-        out, err, _ = run_cmd(f"mtr --report -n -c 5 {host} 2>&1", timeout=60)
+        out, err, _ = run_cmd(f"mtr --report -n -c 5 {shlex.quote(host)} 2>&1", timeout=60)
     elif tool_available("traceroute"):
-        out, err, _ = run_cmd(f"traceroute -n -w 2 -m 30 {host} 2>&1", timeout=60)
+        out, err, _ = run_cmd(f"traceroute -n -w 2 -m 30 {shlex.quote(host)} 2>&1", timeout=60)
     elif tool_available("tracepath"):
-        out, err, _ = run_cmd(f"tracepath -n {host} 2>&1", timeout=60)
+        out, err, _ = run_cmd(f"tracepath -n {shlex.quote(host)} 2>&1", timeout=60)
     else:
         return c("  Need mtr/traceroute/tracepath: sudo apt install traceroute","yellow")
     for line in (out+err).splitlines():
@@ -822,19 +822,24 @@ def net_dns(domain: str, rtype: str = "") -> str:
     if not domain: return c("  Usage: :dns <domain> [type]","yellow")
     lines = [section_header(f"DNS  {domain}")]
     if not tool_available("dig"):
-        out, _, _ = run_cmd(f"nslookup {domain} 2>&1")
+        out, _, _ = run_cmd(f"nslookup {shlex.quote(domain)} 2>&1")
         for l in out.splitlines(): lines.append(f"  {l}")
+        return "\n".join(lines)
+    if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}|[0-9a-fA-F:]*:[0-9a-fA-F:]+", domain):
+        out, _, _ = run_cmd(f"dig +short -x {shlex.quote(domain)} 2>&1")
+        lines.append(c("\n  PTR Records:","yellow"))
+        lines += [f"  {c('·','dim')} {c(r.strip(),'green')}" for r in out.splitlines()] or [c("  (no records)","dim")]
         return "\n".join(lines)
     types = [rtype.upper()] if rtype else ["A","AAAA","MX","NS","TXT"]
     for rt in types:
-        out, _, code = run_cmd(f"dig +short {rt} {domain} 2>&1")
+        out, _, code = run_cmd(f"dig +short {shlex.quote(rt)} {shlex.quote(domain)} 2>&1")
         if out:
             lines.append(c(f"\n  {rt} Records:","yellow"))
             for r in out.splitlines():
                 lines.append(f"  {c('·','dim')} {c(r.strip(),'green')}")
         else:
             lines.append(c(f"\n  {rt}: (no records)","dim"))
-    out, _, _ = run_cmd(f"dig +short SOA {domain} 2>&1")
+    out, _, _ = run_cmd(f"dig +short SOA {shlex.quote(domain)} 2>&1")
     if out:
         lines.append(c("\n  SOA:","yellow"))
         lines.append(f"  {c(out.split()[0] if out.split() else out, 'cyan')}")
@@ -846,7 +851,7 @@ def net_whois(target: str) -> str:
     if not tool_available("whois"):
         return c("  'whois' not found: sudo apt install whois","yellow")
     lines = [section_header(f"WHOIS  {target}")]
-    out, err, _ = run_cmd(f"whois -H {target} 2>&1", timeout=20)
+    out, err, _ = run_cmd(f"whois -H {shlex.quote(target)} 2>&1", timeout=20)
     important = ["registrar","creation date","updated date","expiry date","expires",
                  "registered","org:","orgname","netname","country:","inetnum",
                  "netrange","cidr","nameserver","status:"]
@@ -912,7 +917,7 @@ def net_scan(target: str) -> str:
     lines = [section_header(f"SCAN  {target}")]
     print("\n".join(lines) + "\n" + c("  Running nmap...","dim")); sys.stdout.flush()
     out, err, code = run_cmd(
-        f"nmap -sV --open -T4 -p 22,80,443,3306,5432,6379,8080,8443,27017,9200 {target} 2>&1",
+        f"nmap -sV --open -T4 -p 22,80,443,3306,5432,6379,8080,8443,27017,9200 {shlex.quote(target)} 2>&1",
         timeout=120
     )
     result = [section_header(f"SCAN RESULTS  {target}")]
@@ -989,6 +994,14 @@ def ports_report() -> str:
         lines.append(c("  Could not retrieve ports (try as root).","yellow"))
     return "\n".join(lines)
 
+_SECRET_NAME = re.compile(r"pass|secret|token|key|cred|auth|private|dsn|conn", re.IGNORECASE)
+
+def mask_env(pair: str) -> str:
+    """Hide values that look like secrets, and passwords inside URLs."""
+    name, eq, value = pair.partition("=")
+    if eq and value and _SECRET_NAME.search(name): return f"{name}=***"
+    return re.sub(r"(://[^:/@\s]*:)[^@\s]+@", r"\1***@", pair)
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Docker tools (enhanced)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -1063,7 +1076,7 @@ def docker_report() -> str:
     return "\n".join(lines)
 
 def docker_logs(name: str, tail: int = 50) -> str:
-    out, err, code = run_cmd(f"docker logs --tail {tail} {name} 2>&1")
+    out, err, code = run_cmd(f"docker logs --tail {tail} {shlex.quote(name)} 2>&1")
     if code != 0:
         sug = fuzzy_find(name, _DockerCache.containers(), 5)
         msg = c(f"\n  ✗  Container '{name}' not found.\n","red")
@@ -1095,10 +1108,10 @@ def docker_exec(name: str, sh: str = "sh"):
         if sug: print(c(f"  Did you mean: ","yellow") + c(f":docker exec {sug[0]}","cyan"))
         print(); return
     print(c(f"\n  Entering '{name}' (exit to leave)\n","cyan"))
-    os.system(f"docker exec -it {name} {sh}")
+    os.system(f"docker exec -it {shlex.quote(name)} {shlex.quote(sh)}")
 
 def docker_inspect(name: str) -> str:
-    out, err, code = run_cmd(f"docker inspect {name}")
+    out, err, code = run_cmd(f"docker inspect {shlex.quote(name)}")
     if code != 0:
         sug = fuzzy_find(name, _DockerCache.containers(), 5)
         msg = c(f"\n  ✗  '{name}' not found.\n","red")
@@ -1117,7 +1130,7 @@ def docker_inspect(name: str) -> str:
                  f"  {'Restart':<18} {hst.get('RestartPolicy',{}).get('Name','')}",
                  f"  {'WorkDir':<18} {cfg.get('WorkingDir','/')}",
                  "", c("  ENV VARS","yellow")]
-        for env in (cfg.get("Env") or [])[:12]: lines.append(f"  {c('·','dim')} {env}")
+        for env in (cfg.get("Env") or [])[:12]: lines.append(f"  {c('·','dim')} {mask_env(env)}")
         lines += ["", c("  PORT BINDINGS","yellow")]
         for p, v in (net.get("Ports") or {}).items():
             if v:
@@ -1139,7 +1152,7 @@ class _K8sCache:
     def _refresh(cls, ns: str = ""):
         if time.monotonic() - cls._last < cls._TTL and ns == cls._ns: return
         cls._last = time.monotonic(); cls._ns = ns
-        ns_flag = f"-n {ns}" if ns else "--all-namespaces"
+        ns_flag = f"-n {shlex.quote(ns)}" if ns else "--all-namespaces"
         out, _, code = run_cmd(f"kubectl get pods {ns_flag} --no-headers 2>/dev/null -o custom-columns=NAME:.metadata.name", timeout=5)
         cls._pods = [l.strip() for l in out.splitlines() if l.strip()] if code == 0 else []
     @classmethod
@@ -1158,7 +1171,7 @@ def k8s_ctx_list() -> str:
     return "\n".join(lines)
 
 def k8s_ctx_use(ctx: str) -> str:
-    out, err, code = run_cmd(f"kubectl config use-context {ctx} 2>&1")
+    out, err, code = run_cmd(f"kubectl config use-context {shlex.quote(ctx)} 2>&1")
     if code != 0: return c(f"  Failed: {err}","red")
     return c(f"  Switched to context: {ctx} ✓","green")
 
@@ -1168,7 +1181,7 @@ def k8s_ns_set(ns: str) -> str:
 
 def k8s_pods(ns: str = "") -> str:
     ns = ns or _kubectl_ns()
-    ns_flag = f"-n {ns}" if ns else ""
+    ns_flag = f"-n {shlex.quote(ns)}" if ns else ""
     wide_flag = "-o wide"
     out, err, code = run_cmd(f"kubectl get pods {ns_flag} {wide_flag} 2>&1", timeout=15)
     if code != 0:
@@ -1184,8 +1197,8 @@ def k8s_pods(ns: str = "") -> str:
 
 def k8s_logs(pod: str, ns: str = "", tail: int = 50) -> str:
     ns = ns or _kubectl_ns()
-    ns_flag = f"-n {ns}" if ns else ""
-    out, err, code = run_cmd(f"kubectl logs {ns_flag} --tail={tail} {pod} 2>&1", timeout=20)
+    ns_flag = f"-n {shlex.quote(ns)}" if ns else ""
+    out, err, code = run_cmd(f"kubectl logs {ns_flag} --tail={tail} {shlex.quote(pod)} 2>&1", timeout=20)
     if code != 0:
         sug = fuzzy_find(pod, _K8sCache.pods(ns), 5)
         msg = c(f"\n  ✗  Pod '{pod}' not found.\n","red")
@@ -1196,7 +1209,7 @@ def k8s_logs(pod: str, ns: str = "", tail: int = 50) -> str:
 
 def k8s_exec(pod: str, ns: str = "", sh: str = "sh"):
     ns = ns or _kubectl_ns()
-    ns_flag = f"-n {ns}" if ns else ""
+    ns_flag = f"-n {shlex.quote(ns)}" if ns else ""
     pods = _K8sCache.pods(ns)
     if pod not in pods:
         sug = fuzzy_find(pod, pods, 5)
@@ -1204,13 +1217,13 @@ def k8s_exec(pod: str, ns: str = "", sh: str = "sh"):
         if sug: print(c(f"  Did you mean: ","yellow") + c(f":k8s exec {sug[0]}","cyan"))
         print(); return
     print(c(f"\n  Entering pod '{pod}' (exit to leave)\n","cyan"))
-    os.system(f"kubectl exec {ns_flag} -it {pod} -- {sh}")
+    os.system(f"kubectl exec {ns_flag} -it {shlex.quote(pod)} -- {shlex.quote(sh)}")
 
 def k8s_describe(resource: str, name: str = "", ns: str = "") -> str:
     ns = ns or _kubectl_ns()
-    ns_flag = f"-n {ns}" if ns else ""
+    ns_flag = f"-n {shlex.quote(ns)}" if ns else ""
     target = f"{resource} {name}" if name else resource
-    out, err, code = run_cmd(f"kubectl describe {ns_flag} {target} 2>&1", timeout=15)
+    out, err, code = run_cmd(f"kubectl describe {ns_flag} {shlex.join(target.split())} 2>&1", timeout=15)
     if code != 0: return c(f"  kubectl describe error: {err[:200]}","red")
     lines = [section_header(f"DESCRIBE  {target}")]
     for line in out.splitlines():
@@ -1223,7 +1236,7 @@ def k8s_describe(resource: str, name: str = "", ns: str = "") -> str:
 
 def k8s_top(ns: str = "") -> str:
     ns = ns or _kubectl_ns()
-    ns_flag = f"-n {ns}" if ns else "--all-namespaces"
+    ns_flag = f"-n {shlex.quote(ns)}" if ns else "--all-namespaces"
     out, err, code = run_cmd(f"kubectl top pods {ns_flag} 2>&1", timeout=15)
     if code != 0: return c(f"  kubectl top error: {err[:200]}","red")
     lines = [section_header(f"K8S TOP PODS{' ns='+ns if ns else ''}")]
@@ -1240,7 +1253,7 @@ def k8s_report(ns: str = "") -> str:
     lines = [section_header("KUBERNETES CLUSTER")]
     for line in out.splitlines(): lines.append(f"  {c(line,'cyan')}")
     lines.append(k8s_pods(ns))
-    ns_flag = f"-n {ns}" if ns else ""
+    ns_flag = f"-n {shlex.quote(ns)}" if ns else ""
     out2, _, _ = run_cmd(f"kubectl get services {ns_flag} 2>&1", timeout=10)
     lines.append(section_header(f"SERVICES{' ns='+ns if ns else ''}"))
     for line in out2.splitlines():
@@ -1279,7 +1292,7 @@ def ssl_inspect(host_port: str) -> str:
         if not_after:
             try:
                 exp = datetime.strptime(not_after, "%b %d %H:%M:%S %Y %Z")
-                days = (exp - datetime.utcnow()).days
+                days = (exp.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).days
                 col = "green" if days > 30 else "yellow" if days > 7 else "red"
                 lines.append(f"  {c('Expires','dim'):<20} {c(not_after,'white')} {c(f'({days}d remaining)',col)}")
             except: lines.append(f"  {c('Expires','dim'):<20} {not_after}")
@@ -1724,13 +1737,15 @@ class JooCompleter:
 class JooCLI:
     PROMPT = c("joo","cyan","bold") + c(" ❯ ","blue")
 
-    def __init__(self):
+    def __init__(self, interactive: bool = True):
+        self.exit_code = 0
         self._completer = JooCompleter()
-        self._setup_readline()
+        if interactive: self._setup_readline()
         self.shell_history  = load_shell_history()
         self.last_error     = ""
         self.last_output    = ""
         _load_plugins()
+        if not interactive: return
         print(render_banner())
         pid = _active_provider_id()
         turns = len(_conversation) // 2
@@ -1800,8 +1815,11 @@ class JooCLI:
             print(f"\n{tool_b64(text, decode)}\n")
         elif token == ":hash":
             pts = arg.split(None, 1)
-            if len(pts) == 2: print(f"\n{tool_hash(pts[1], pts[0])}\n")
-            elif len(pts) == 1: print(f"\n{tool_hash(pts[0])}\n")
+            algos = ("md5","sha1","sha256","sha512")
+            words = arg.rsplit(None, 1)
+            if len(words) == 2 and words[1].lower() in algos: print(f"\n{tool_hash(words[0], words[1].lower())}\n")
+            elif len(pts) == 2 and pts[0].lower() in algos:   print(f"\n{tool_hash(pts[1], pts[0].lower())}\n")
+            elif arg: print(f"\n{tool_hash(arg)}\n")
             else: print(c("  Usage: :hash <text> [sha256|md5|sha1|sha512]","yellow"))
         elif token == ":url":
             decode = arg.startswith("-d ")
@@ -1899,10 +1917,14 @@ class JooCLI:
             if not rest: print(c(f"  Current namespace: '{_kubectl_ns() or 'default'}'","cyan"))
             else: print(f"\n  {k8s_ns_set(rest)}\n")
         elif sub in ("get","apply","delete","rollout","scale"):
-            # passthrough to kubectl
+            # passthrough to kubectl, with the whole line
             ns = _kubectl_ns()
-            ns_flag = f"-n {ns}" if ns else ""
-            out, err, code = run_cmd(f"kubectl {sub} {ns_flag} {rest} 2>&1", timeout=30)
+            tail = arg.strip().split(None, 1)[1] if len(pts) > 1 else ""
+            has_ns = re.search(r"(^|\s)(-n|--namespace|-A|--all-namespaces)\b", tail)
+            ns_flag = f"-n {shlex.quote(ns)}" if ns and not has_ns else ""
+            cmd = f"kubectl {sub} {ns_flag} {tail}"
+            if sub == "delete" and not confirm_destructive(cmd): return
+            out, err, code = run_cmd(f"{cmd} 2>&1", timeout=30)
             if out: print(f"\n{out}\n")
             if err: print(c(f"  {err}","red"))
         else:
@@ -1935,7 +1957,7 @@ class JooCLI:
                     print(c(f"  Did you mean: ","yellow") + c(f":docker {sub} {sug[0]}","cyan"))
                 print(); return
             if sub == "rm" and not confirm_destructive(f"docker rm {rest}"): return
-            out, err, code = run_cmd(f"docker {sub} {rest}")
+            out, err, code = run_cmd(f"docker {sub} {shlex.quote(rest)}")
             print(c(f"\n  ✓  docker {sub} {rest}\n","green") if code==0 else c(f"\n  ✗  {err}\n","red"))
         elif sub == "compose":
             compose_cmd = "docker compose" if tool_available("docker") else "docker-compose"
@@ -1976,7 +1998,7 @@ class JooCLI:
                 print(f"  {c(flag,'green'):<30} {c(desc,'dim')}")
             print(f"\n  {c('EXAMPLE','yellow')}  {doc['example']}\n")
         else:
-            out, _, _ = run_cmd(f"man -f {name} 2>/dev/null")
+            out, _, _ = run_cmd(f"man -f {shlex.quote(name)} 2>/dev/null")
             if out: print(c(f"\n  {out}\n","cyan"))
             else: print(c(f"  No docs for '{name}'. Try: :ai what does {name} do?","yellow"))
 
@@ -2126,6 +2148,7 @@ class JooCLI:
         except Exception as e:
             print(c(f"  Error: {e}","red")); print(); return
 
+        self.exit_code = code
         if code not in (0, 130) and err:
             self.last_error = err
             log_error(arg, err)
@@ -2149,8 +2172,14 @@ if __name__ == "__main__":
             Path(__file__).write_bytes(this.replace(b"\r\n", b"\n"))
     except: pass
 
-    cli = JooCLI()
-    if len(sys.argv) > 1:
-        cli.dispatch(" ".join(sys.argv[1:]))
+    args = sys.argv[1:]
+    if args and args[0] in ("-V", "--version"):
+        print(f"JooCLI {VERSION}")
+    elif args and args[0] in ("-h", "--help"):
+        print(render_banner())
+    elif args:
+        cli = JooCLI(interactive=False)
+        cli.dispatch(" ".join(args))
+        sys.exit(cli.exit_code)
     else:
-        cli.run()
+        JooCLI().run()
