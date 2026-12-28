@@ -1,45 +1,46 @@
-<p align="center"><img src="./.github/assets/header.svg" width="100%" alt="JooCLI. A terminal assistant in one Python file: AI chat plus Docker, Kubernetes and network helpers."/></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/joocli-on-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/joocli-on-light.svg">
+    <img alt="JooCLI by Yousef Ahmed Maher" src=".github/assets/joocli-on-light.svg" height="150">
+  </picture>
+</p>
 
-<div align="center">
+<p align="center">
+  <strong>A DevOps terminal in one Python file: Docker, Kubernetes, network and TLS checks, with an AI assistant when you want one.</strong>
+</p>
 
-```
-     ██╗ ██████╗  ██████╗      ██████╗██╗     ██╗
-     ██║██╔═══██╗██╔═══██╗    ██╔════╝██║     ██║
-     ██║██║   ██║██║   ██║    ██║     ██║     ██║
-██   ██║██║   ██║██║   ██║    ██║     ██║     ██║
-╚█████╔╝╚██████╔╝╚██████╔╝    ╚██████╗███████╗██║
- ╚════╝  ╚═════╝  ╚═════╝      ╚═════╝╚══════╝╚═╝
-```
+<p align="center">
+  <a href="https://github.com/Yousefa7medmaher/joocli/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Yousefa7medmaher/joocli/actions/workflows/ci.yml/badge.svg?branch=master"></a>
+  <img alt="Python 3.9 or newer" src="https://img.shields.io/badge/python-3.9%2B-1F5FD6?style=flat-square">
+  <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-12A89F?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-DE9A1A?style=flat-square"></a>
+</p>
 
-**Smart Terminal Assistant — v5.0**
-
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green?logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)](https://github.com)
-[![AI Streaming](https://img.shields.io/badge/AI-Streaming-purple?logo=anthropic)](https://anthropic.com)
-[![DevOps Ready](https://img.shields.io/badge/DevOps-Ready-orange?logo=docker&logoColor=white)](https://docker.com)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20WSL-lightgrey)](https://github.com)
-
-AI-powered shell with streaming responses · auto error detection · Docker inspector · K8s tools · network toolkit
-
-[Installation](#installation) • [AI Setup](#ai-setup) • [Commands](#commands) • [Network](#network-tools) • [Docker](#docker-inspector) • [FAQ](#faq) • [License](#license)
-
-</div>
+<p align="center">
+  <a href="#installation">Install</a> &middot;
+  <a href="#commands">Commands</a> &middot;
+  <a href="#network-tools">Network</a> &middot;
+  <a href="#docker-inspector">Docker</a> &middot;
+  <a href="#ai-setup">AI setup</a> &middot;
+  <a href="#security">Security</a> &middot;
+  <a href="#faq">FAQ</a>
+</p>
 
 ---
 
 ## <img src="./.github/assets/icon-overview.svg" width="30" align="top" alt=""/> Overview
 
-JooCLI is an intelligent terminal shell that enhances your command-line experience with:
+JooCLI is a shell you can stay in all day. Normal commands work as usual, and commands that start with `:` answer the questions you ask while something is broken:
 
-- **Streaming AI** - Claude, ChatGPT, Groq, or Gemini with real-time responses
-- **Auto Error Detection** - Instant fixes for 24+ common error patterns
-- **50+ Built-in Docs** - Complete command reference with examples
+- **AI assistant** - Claude, ChatGPT, Groq, or Gemini, streamed into the terminal (optional)
+- **Error detection** - A suggested fix for 22 common error patterns, with no AI needed
+- **Built-in docs** - 53 commands with their main flags and an example
 - **Network Toolkit** - Ping, traceroute, DNS, WHOIS, port scanning, ARP
 - **Docker Inspector** - Containers, images, logs, stats, exec
 - **Kubernetes Tools** - Pods, logs, exec, describe, context management
-- **DevOps Ready** - JWT decoder, SSL inspector, benchmarking tools
-- **Zero Dependencies** - Pure Python stdlib, no pip required
+- **DevOps tools** - JWT decoder, TLS inspector, hashing, encoding, a quick benchmark
+- **No dependencies** - Python standard library only
 
 ---
 
@@ -50,17 +51,15 @@ JooCLI is an intelligent terminal shell that enhances your command-line experien
 ### Option 1: Run Directly
 
 ```bash
-# Fix Windows CRLF if on WSL
-sed -i 's/\r//' joo_cli.py
-
+git clone https://github.com/Yousefa7medmaher/joocli.git
+cd joocli
 python3 joo_cli.py
 ```
 
 ### Option 2: Install as Global Command (Recommended)
 
 ```bash
-chmod +x joo_cli.py
-sudo cp joo_cli.py /usr/local/bin/joo
+bash install.sh
 joo
 ```
 
@@ -71,7 +70,17 @@ sudo curl -fsSL https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master
   -o /usr/local/bin/joo && sudo chmod +x /usr/local/bin/joo && joo
 ```
 
-**Requirements:** Python 3.8+ · Linux, macOS, or WSL2 · No pip packages needed
+### One command, no shell
+
+Every command also runs on its own. The exit code of a normal command is kept, so it works in scripts:
+
+```bash
+joo :ssl example.com
+joo :net check db.internal:5432
+joo --version
+```
+
+**Requirements:** Python 3.9+ · Linux, macOS, or WSL2 · No pip packages needed
 
 ---
 
@@ -138,7 +147,7 @@ Switch between providers anytime:
 :help grep              # All flags with real example
 :help docker            # Container management
 :help ssh               # SSH options
-:help                   # List all 50+ documented commands
+:help                   # List the documented commands
 ```
 
 ### Error Fixing
@@ -204,7 +213,7 @@ exit                    # Exit JooCLI
 ### TCP Connectivity
 
 ```bash
-:net check github.com:443       # TCP probe with HTTP status
+:net check github.com:443       # TCP probe with timing
 :net check 192.168.1.1          # Check ports 22, 80, 443
 :net scan 192.168.1.0/24        # Subnet scan (requires nmap)
 ```
@@ -223,10 +232,10 @@ exit                    # Exit JooCLI
 ## <img src="./.github/assets/icon-docker.svg" width="30" align="top" alt=""/> Docker Inspector
 
 ```bash
-:docker                          # Full report: containers, images, volumes
+:docker                          # Full report: containers, images, compose projects
 :docker logs myapp               # Last 50 log lines
 :docker logs myapp 200           # Last 200 lines
-:docker inspect myapp            # Ports, env vars, mounts, policy
+:docker inspect myapp            # Ports, env vars (secrets hidden), mounts, policy
 :docker exec myapp bash          # Open shell in container
 :docker stop myapp               # Stop container
 :docker start myapp              # Start container
@@ -270,27 +279,25 @@ exit                    # Exit JooCLI
 
 ## <img src="./.github/assets/icon-docs.svg" width="30" align="top" alt=""/> Built-in Documentation
 
-Run `:help COMMAND` for any of these 50+ commands:
+Run `:help COMMAND` for any of these 53 commands. For anything else JooCLI falls back to the first line of its `man` page.
 
-**Files:** ls, cd, pwd, mkdir, rm, cp, mv, ln, touch, find, locate, stat, file
+**Files:** ls, cd, pwd, mkdir, rm, cp, mv, find, tar
 
-**View/Edit:** cat, less, head, tail, grep, awk, sed, sort, uniq, wc, cut, tr, tee
+**View and edit:** cat, less, head, tail, grep, awk, sed, jq
 
-**Disk:** df, du, lsblk, mount, umount, chmod, chown
+**System:** ps, top, kill, pkill, free, df, du, chmod, chown, dmesg, strace, systemctl, journalctl
 
-**Processes:** ps, top, htop, kill, pkill, killall, nice, nohup, jobs, bg, fg
+**Network:** ping, dig, curl, wget, ss, lsof, nmap, ip, iptables, ufw, tcpdump, openssl
 
-**Network:** ping, traceroute, mtr, dig, nslookup, host, whois, curl, wget, ss, netstat, lsof, nmap, ip, arp, iptables, ufw, tcpdump
+**Transfer:** ssh, scp, rsync
 
-**SSH/Transfer:** ssh, scp, rsync, tar
-
-**DevOps:** git, docker, kubectl, helm, terraform, aws, gcloud, az, systemctl, journalctl
+**DevOps:** git, docker, kubectl, helm, terraform, aws, gcloud, az
 
 ---
 
 ## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Error Auto-Detection
 
-JooCLI automatically detects and provides fixes for 24+ common errors:
+JooCLI automatically detects and suggests a fix for 22 common errors:
 
 | Error | Instant Fix |
 |-------|------------|
@@ -302,7 +309,7 @@ JooCLI automatically detects and provides fixes for 24+ common errors:
 | name or service not known | DNS failure, check resolv.conf |
 | SSL certificate | Check system clock, update-ca-certificates |
 | authentication failed | Check SSH key permissions |
-| host unreachable | ping, traceroute, check firewall |
+| network is unreachable | ip addr, ip route, ping 8.8.8.8 |
 | out of memory | free -h, kill processes, add swap |
 | python3\r CRLF error | sed -i 's/\r//' yourfile.py |
 | Docker OOMKilled | Increase memory limit |
@@ -315,9 +322,10 @@ JooCLI automatically detects and provides fixes for 24+ common errors:
 | File | Purpose |
 |------|---------|
 | `joo_cli.py` | Main application (only file needed) |
-| `~/.joocli_config.json` | Saved API keys and active provider |
-| `~/.joocli_history` | JooCLI command history |
-| `~/.joocli_errors.log` | Captured errors with timestamps |
+| `~/.joocli/config.json` | Active provider, namespace, and keys when there is no OS keyring |
+| `~/.joocli/history` | JooCLI command history |
+| `~/.joocli/errors.log` | Captured errors with timestamps |
+| `~/.joocli/conversation.json` | The last 20 AI turns (`:ai clear` deletes it) |
 | `~/.joocli/plugins/` | Custom plugin directory |
 | `~/.joocli/snippets.json` | Saved command snippets |
 
@@ -336,12 +344,21 @@ Ensure you're using the correct key for each provider:
 
 ---
 
+<a id="security"></a>
+
+## <img src="./.github/assets/icon-security.svg" width="30" align="top" alt=""/> Security
+
+- **API keys** go to the OS keyring when the `keyring` package is installed. Without it they are saved in `~/.joocli/config.json`, readable only by you. That file is obfuscated, not encrypted: someone with your account can recover the keys. Environment variables avoid saving them at all.
+- **What the AI sees:** your question, the conversation, and for `:ai explain` the last command's output. Nothing is sent until you use `:ai`.
+- **Secrets on screen:** `:docker inspect` hides values whose names look like passwords, tokens or keys.
+- **Confirmation:** `rm -rf`, `:docker rm`, `:k8s delete` and similar commands ask first. It is a guard against slips, not a sandbox.
+- **`:net scan`** runs nmap. Scan only networks you are allowed to scan.
+
+---
+
 <a id="faq"></a>
 
 ## <img src="./.github/assets/icon-help.svg" width="30" align="top" alt=""/> FAQ
-
-**Q: Ctrl-C crashes the shell?**
-> Fixed in v4.0+. Ctrl-C now only interrupts the running command and never crashes the shell.
 
 **Q: python3\r: No such file or directory?**
 > Windows CRLF line endings in the script. Fix: `sed -i 's/\r//' joo_cli.py`
@@ -370,46 +387,20 @@ Ensure you're using the correct key for each provider:
 
 ## <img src="./.github/assets/icon-license.svg" width="30" align="top" alt=""/> License
 
-MIT License
-
-Copyright (c) 2026 Yousef Ahmed Maher
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+[MIT](LICENSE). Copyright (c) 2026 Yousef Ahmed Maher.
 
 ---
 
 ## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contributing
 
-Contributions are welcome! Please feel free to open issues or submit pull requests.
+Issues and pull requests are welcome. Run the tests before you open one:
+
+```bash
+python3 -m unittest discover tests
+```
 
 ## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Support
 
 For issues, questions, or contributions, visit:
 - GitHub: https://github.com/Yousefa7medmaher/joocli
 - Homepage: https://joocli.vercel.app
-
----
-
-<div align="center">
-
-Built with Python · DevOps First · Zero Dependencies
-
-Made as part of a DevOps learning journey
-
-</div>

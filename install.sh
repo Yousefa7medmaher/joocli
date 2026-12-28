@@ -29,7 +29,7 @@ cat << 'EOF'
  ╚════╝  ╚═════╝  ╚═════╝      ╚═════╝╚══════╝╚═╝
 EOF
 printf "${R}"
-printf "${YELLOW}  Smart Terminal Assistant  v4.0  —  Installer${R}\n"
+printf "${YELLOW}  Smart Terminal Assistant  v5.1  —  Installer${R}\n"
 printf "${DIM}  ─────────────────────────────────────────────${R}\n"
 echo ""
 
@@ -37,9 +37,9 @@ echo ""
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALL_PATH="/usr/local/bin/joo"
 SCRIPT="$SCRIPT_DIR/joo_cli.py"
-CONFIG_FILE="$HOME/.joocli_config.json"
+CONFIG_FILE="$HOME/.joocli/config.json"
 MIN_PYTHON_MAJOR=3
-MIN_PYTHON_MINOR=8
+MIN_PYTHON_MINOR=9
 
 # ─── Step 1: Check source file ────────────────────────────────────────────────
 printf "  ${BOLD}[1/5]${R} Checking source file...\n"
@@ -74,7 +74,7 @@ fi
 printf "  ${BOLD}[3/5]${R} Checking Python...\n"
 
 PYTHON_BIN=""
-for candidate in python3 python3.12 python3.11 python3.10 python3.9 python3.8 python; do
+for candidate in python3 python3.12 python3.11 python3.10 python3.9 python; do
     if command -v "$candidate" &>/dev/null; then
         version=$("$candidate" -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')" 2>/dev/null)
         major=$(echo "$version" | cut -d. -f1)
@@ -88,7 +88,7 @@ for candidate in python3 python3.12 python3.11 python3.10 python3.9 python3.8 py
 done
 
 if [ -z "$PYTHON_BIN" ]; then
-    printf "  ${RED}✗  Python 3.8+ not found.${R}\n"
+    printf "  ${RED}✗  Python 3.9+ not found.${R}\n"
     printf "  ${DIM}    Install it:${R}\n"
     printf "  ${DIM}      Ubuntu/Debian:  sudo apt install python3${R}\n"
     printf "  ${DIM}      macOS:          brew install python3${R}\n"
@@ -116,7 +116,7 @@ fi
 if cp "$SCRIPT" "$INSTALL_PATH" 2>/dev/null; then
     chmod +x "$INSTALL_PATH"
     if [ "$UPGRADED" -eq 1 ]; then
-        printf "  ${GREEN}✓  Upgraded${R} ${DIM}($OLD_VER → v4.0)${R} ${DIM}→ $INSTALL_PATH${R}\n"
+        printf "  ${GREEN}✓  Upgraded${R} ${DIM}($OLD_VER → v5.1)${R} ${DIM}→ $INSTALL_PATH${R}\n"
     else
         printf "  ${GREEN}✓  Installed${R} ${DIM}→ $INSTALL_PATH${R}\n"
     fi
@@ -125,7 +125,7 @@ else
     sudo cp "$SCRIPT" "$INSTALL_PATH"
     sudo chmod +x "$INSTALL_PATH"
     if [ "$UPGRADED" -eq 1 ]; then
-        printf "  ${GREEN}✓  Upgraded${R} ${DIM}($OLD_VER → v4.0) with sudo → $INSTALL_PATH${R}\n"
+        printf "  ${GREEN}✓  Upgraded${R} ${DIM}($OLD_VER → v5.1) with sudo → $INSTALL_PATH${R}\n"
     else
         printf "  ${GREEN}✓  Installed${R} ${DIM}with sudo → $INSTALL_PATH${R}\n"
     fi
@@ -170,7 +170,7 @@ if [ "$KEYS_FOUND" -eq 0 ]; then
     echo ""
     printf "  ${BOLD}  Add at least one key to enable AI features:${R}\n"
     echo ""
-    printf "  ${DIM}  # Option A — inside joo (saved to ~/.joocli_config.json):${R}\n"
+    printf "  ${DIM}  # Option A — inside joo (saved to ~/.joocli/config.json):${R}\n"
     printf "  ${CYAN}    :ai key groq    gsk_xxxxxxxxxxxx${R}\n"
     printf "  ${CYAN}    :ai key claude  sk-ant-xxxxxxxxxxxx${R}\n"
     echo ""
@@ -197,7 +197,7 @@ echo ""
 # ─── Verify it runs ───────────────────────────────────────────────────────────
 if command -v joo &>/dev/null; then
     printf "  ${DIM}  Verifying...${R} "
-    if joo exit &>/dev/null; then
+    if joo --version &>/dev/null; then
         printf "${GREEN}joo is working ✓${R}\n"
     else
         printf "${YELLOW}installed but verify manually${R}\n"
