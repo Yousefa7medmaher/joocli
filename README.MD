@@ -1,4 +1,4 @@
-# JooCLI - Smart Terminal Assistant
+<p align="center"><img src="./.github/assets/header.svg" width="100%" alt="JooCLI. A terminal assistant in one Python file: AI chat plus Docker, Kubernetes and network helpers."/></p>
 
 <div align="center">
 
@@ -22,28 +22,30 @@
 
 AI-powered shell with streaming responses · auto error detection · Docker inspector · K8s tools · network toolkit
 
-[Installation](#-installation) • [AI Setup](#-ai-setup) • [Commands](#-commands) • [Network](#-network-tools) • [Docker](#-docker-inspector) • [FAQ](#-faq) • [License](#-license)
+[Installation](#installation) • [AI Setup](#ai-setup) • [Commands](#commands) • [Network](#network-tools) • [Docker](#docker-inspector) • [FAQ](#faq) • [License](#license)
 
 </div>
 
 ---
 
-## 📋 Overview
+## <img src="./.github/assets/icon-overview.svg" width="30" align="top" alt=""/> Overview
 
 JooCLI is an intelligent terminal shell that enhances your command-line experience with:
 
-- **🤖 Streaming AI** - Claude, ChatGPT, Groq, or Gemini with real-time responses
-- **🔍 Auto Error Detection** - Instant fixes for 24+ common error patterns
-- **📚 50+ Built-in Docs** - Complete command reference with examples
-- **🌐 Network Toolkit** - Ping, traceroute, DNS, WHOIS, port scanning, ARP
-- **🐳 Docker Inspector** - Containers, images, logs, stats, exec
-- **☸️ Kubernetes Tools** - Pods, logs, exec, describe, context management
-- **⚙️ DevOps Ready** - JWT decoder, SSL inspector, benchmarking tools
-- **⚡ Zero Dependencies** - Pure Python stdlib, no pip required
+- **Streaming AI** - Claude, ChatGPT, Groq, or Gemini with real-time responses
+- **Auto Error Detection** - Instant fixes for 24+ common error patterns
+- **50+ Built-in Docs** - Complete command reference with examples
+- **Network Toolkit** - Ping, traceroute, DNS, WHOIS, port scanning, ARP
+- **Docker Inspector** - Containers, images, logs, stats, exec
+- **Kubernetes Tools** - Pods, logs, exec, describe, context management
+- **DevOps Ready** - JWT decoder, SSL inspector, benchmarking tools
+- **Zero Dependencies** - Pure Python stdlib, no pip required
 
 ---
 
-## 📦 Installation
+<a id="installation"></a>
+
+## <img src="./.github/assets/icon-install.svg" width="30" align="top" alt=""/> Installation
 
 ### Option 1: Run Directly
 
@@ -73,16 +75,18 @@ sudo curl -fsSL https://raw.githubusercontent.com/Yousefa7medmaher/joocli/master
 
 ---
 
-## 🤖 AI Setup
+<a id="ai-setup"></a>
+
+## <img src="./.github/assets/icon-ai.svg" width="30" align="top" alt=""/> AI Setup
 
 JooCLI supports four AI providers. Choose one to get started.
 
 | Provider | Speed | Best For | Get Key |
 |----------|-------|----------|---------|
-| **Groq / LLaMA** | ⚡ Fastest | Quick answers, free tier | [console.groq.com](https://console.groq.com) |
-| **Claude** | 🧠 Smartest | Complex debugging | [console.anthropic.com](https://console.anthropic.com) |
-| **ChatGPT** | 🔧 Reliable | General use | [platform.openai.com](https://platform.openai.com) |
-| **Gemini** | 🆓 Free | Budget option | [aistudio.google.com](https://aistudio.google.com) |
+| **Groq / LLaMA** | Fastest | Quick answers, free tier | [console.groq.com](https://console.groq.com) |
+| **Claude** | Smartest | Complex debugging | [console.anthropic.com](https://console.anthropic.com) |
+| **ChatGPT** | Reliable | General use | [platform.openai.com](https://platform.openai.com) |
+| **Gemini** | Free | Budget option | [aistudio.google.com](https://aistudio.google.com) |
 
 ### Configure API Key
 
@@ -110,9 +114,11 @@ Switch between providers anytime:
 
 ---
 
-## 🗂️ Commands
+<a id="commands"></a>
 
-### 🤖 AI Assistant
+## <img src="./.github/assets/icon-usage.svg" width="30" align="top" alt=""/> Commands
+
+### AI Assistant
 
 ```bash
 :ai why does my container keep restarting?
@@ -126,7 +132,7 @@ Switch between providers anytime:
 :ai models              # List available models
 ```
 
-### 📚 Help & Documentation
+### Help & Documentation
 
 ```bash
 :help grep              # All flags with real example
@@ -135,7 +141,7 @@ Switch between providers anytime:
 :help                   # List all 50+ documented commands
 ```
 
-### 🔧 Error Fixing
+### Error Fixing
 
 ```bash
 :fix                    # Re-analyze last error
@@ -144,7 +150,7 @@ Switch between providers anytime:
 :last                   # Show last error and full log
 ```
 
-### 💻 Shell
+### Shell
 
 ```bash
 ping google.com         # Run live commands
@@ -157,7 +163,9 @@ exit                    # Exit JooCLI
 
 ---
 
-## 🌐 Network Tools
+<a id="network-tools"></a>
+
+## <img src="./.github/assets/icon-network.svg" width="30" align="top" alt=""/> Network Tools
 
 ### Ping
 
@@ -210,7 +218,9 @@ exit                    # Exit JooCLI
 
 ---
 
-## 🐳 Docker Inspector
+<a id="docker-inspector"></a>
+
+## <img src="./.github/assets/icon-docker.svg" width="30" align="top" alt=""/> Docker Inspector
 
 ```bash
 :docker                          # Full report: containers, images, volumes
@@ -227,7 +237,7 @@ exit                    # Exit JooCLI
 
 ---
 
-## ☸️ Kubernetes Tools
+## <img src="./.github/assets/icon-kubernetes.svg" width="30" align="top" alt=""/> Kubernetes Tools
 
 ```bash
 :k8s                            # Full cluster overview
@@ -242,7 +252,7 @@ exit                    # Exit JooCLI
 
 ---
 
-## ⚙️ DevOps Tools
+## <img src="./.github/assets/icon-usage.svg" width="30" align="top" alt=""/> DevOps Tools
 
 ```bash
 :jwt <token>                    # Decode and inspect JWT
@@ -258,7 +268,7 @@ exit                    # Exit JooCLI
 
 ---
 
-## 📖 Built-in Documentation
+## <img src="./.github/assets/icon-docs.svg" width="30" align="top" alt=""/> Built-in Documentation
 
 Run `:help COMMAND` for any of these 50+ commands:
 
@@ -278,7 +288,7 @@ Run `:help COMMAND` for any of these 50+ commands:
 
 ---
 
-## ⚡ Error Auto-Detection
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Error Auto-Detection
 
 JooCLI automatically detects and provides fixes for 24+ common errors:
 
@@ -300,7 +310,7 @@ JooCLI automatically detects and provides fixes for 24+ common errors:
 
 ---
 
-## 🗃️ Configuration Files
+## <img src="./.github/assets/icon-config.svg" width="30" align="top" alt=""/> Configuration Files
 
 | File | Purpose |
 |------|---------|
@@ -313,7 +323,7 @@ JooCLI automatically detects and provides fixes for 24+ common errors:
 
 ---
 
-## 🔑 API Key Prefixes
+## <img src="./.github/assets/icon-security.svg" width="30" align="top" alt=""/> API Key Prefixes
 
 Ensure you're using the correct key for each provider:
 
@@ -326,7 +336,9 @@ Ensure you're using the correct key for each provider:
 
 ---
 
-## ❓ FAQ
+<a id="faq"></a>
+
+## <img src="./.github/assets/icon-help.svg" width="30" align="top" alt=""/> FAQ
 
 **Q: Ctrl-C crashes the shell?**
 > Fixed in v4.0+. Ctrl-C now only interrupts the running command and never crashes the shell.
@@ -354,7 +366,9 @@ Ensure you're using the correct key for each provider:
 
 ---
 
-## 📜 License
+<a id="license"></a>
+
+## <img src="./.github/assets/icon-license.svg" width="30" align="top" alt=""/> License
 
 MIT License
 
@@ -380,11 +394,11 @@ SOFTWARE.
 
 ---
 
-## 🤝 Contributing
+## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contributing
 
 Contributions are welcome! Please feel free to open issues or submit pull requests.
 
-## 📞 Support
+## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Support
 
 For issues, questions, or contributions, visit:
 - GitHub: https://github.com/Yousefa7medmaher/joocli
